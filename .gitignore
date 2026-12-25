@@ -1,0 +1,29 @@
+# Python / build artifacts
+__pycache__/
+*.py[cod]
+*.so
+*.o
+build/
+dist/
+*.egg-info/
+
+# Local data, checkpoints, outputs
+data/
+output/
+*.ply
+
+# Generated evaluation and timing files
+results/eval/
+results/benchmark/
+*.log
+*.dump
+snapshot_fw.dump
+snapshot_bw.dump
+
+# Editors / OS / environments
+.idea/
+.vscode/
+.DS_Store
+.env/
+.tmp/
+.cache/

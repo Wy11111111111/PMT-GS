@@ -1,0 +1,8 @@
+Variant,PSNR,SSIM,LPIPS
+Single Window (K=1),35.965702,0.981387,0.019429
+Two Persistent Windows (K=2),36.410858,0.981777,0.019040
+w/o Moment-preserving Initialization,35.523998,0.980859,0.021150
+w/o Dynamic Mean Update,35.251696,0.981069,0.019706
+w/o Dynamic Covariance Update,36.925875,0.982163,0.018607
+w/o Persistent State,36.003707,0.981475,0.019376
+PMT-GS (Ours),37.245989,0.982285,0.018460

@@ -1,0 +1,13 @@
+# Core runtime. Install the PyTorch build matching your CUDA toolkit first.
+torch
+torchvision
+torchaudio
+numpy
+Pillow
+tqdm
+plyfile
+trimesh
+scipy
+matplotlib
+tensorboard
+lpips

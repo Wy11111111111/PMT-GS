@@ -1,0 +1,9 @@
+Method,Full Image ↑,Foreground ↑,Contour ↑,High Occlusion ↑
+M0 (Single Window),41.264,35.718,30.536,36.319
+CTW,42.659,37.120,32.008,37.625
+K=2 Persistent,45.652,40.124,35.524,40.475
+K=4 Static,38.799,33.251,27.108,34.862
+Fixed-projection Four-point,37.796,32.270,28.497,32.828
+"K=4 Persistent, γ=1",50.648,45.112,40.772,45.705
+"K=4 Persistent, target-γ",51.219,45.694,42.143,45.926
+"PMT-GS (final, internal-γ)",51.521,45.989,41.564,46.557

@@ -1,0 +1,5 @@
+dataset,method,PSNR,SSIM,LPIPS
+"Blender (8 scenes, 200 views/scene/scale)",ATW-GS (M0),35.786681,0.981235,0.019571
+"Blender (8 scenes, 200 views/scene/scale)",PMT-GS (final),37.245989,0.982285,0.01846
+"Mip-NeRF 360 (9 scenes, all official test views)",ATW-GS (M0),30.00077,0.897487,0.116533
+"Mip-NeRF 360 (9 scenes, all official test views)",PMT-GS (final),30.381815,0.899833,0.11428
