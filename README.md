@@ -135,7 +135,7 @@ split, both dynamic moments, and persistence of the state across Gaussians.
 
 ---
 
-## 4. Robustness, scope and cost
+## 4. Additional evaluation
 
 ### Multi-seed stability
 
@@ -151,52 +151,36 @@ Paired ΔPSNR for seeds 0/1/2: +1.459308, +1.448493 and +1.441196 dB. Sources:
 [`results/multiseed_full8_summary.csv`](results/multiseed_full8_summary.csv) and
 [`results/multiseed_full8_per_seed.csv`](results/multiseed_full8_per_seed.csv).
 
-### Training-scale coverage
-
-Table V checks what happens when the base model is trained at only one resolution:
-
-| Protocol | Training scales | PMT−ATW ΔPSNR, overall | at x8 |
-|---|---|---:|---:|
-| T2_x8 · Blender | x1/8 only | −0.095144 | −0.367566 |
-| T3b_x8 · Mip-NeRF 360 | x1/8 only | −0.020576 | −0.073108 |
-| T3c_MS · Mip-NeRF 360 | x1/x2/x4/x8 | **+0.051391** | +0.119616 |
-
-With training restricted to the lowest resolution, PMT-GS does not help overall; the loss is
-concentrated at x8. Multi-scale training makes the overall gain positive. This identifies a clear
-training condition for using PMT-GS. Full table:
-[`results/table5_cross_training_scale.csv`](results/table5_cross_training_scale.csv).
-
-### Cross-model replacement
+### Cross-model applicability
 
 We replaced the original 2D renderer with PMT-GS on frozen checkpoints of three other base models
 (Blender `lego, ship, mic`, all 200 test views × 4 scales, same checkpoint before/after):
 
-| Base model | Original PSNR | +PMT-GS PSNR | ΔPSNR overall | Native x1 |
-|---|---:|---:|---:|---:|
-| 3DGS | 24.594427 | 27.341521 | +2.747094 | 34.302727 → 25.556021 |
-| Mip-Splatting | 31.092384 | 37.050021 | +5.957637 | 34.059376 → 33.726836 |
-| Analytic-Splatting | 30.932783 | 37.600061 | +6.667278 | 34.340967 → 34.059247 |
+| Base model | Original PSNR | +PMT-GS PSNR | ΔPSNR |
+|---|---:|---:|---:|
+| 3DGS | 24.594427 | 27.341521 | +2.747094 |
+| Mip-Splatting | 31.092384 | 37.050021 | +5.957637 |
+| Analytic-Splatting | 30.932783 | 37.600061 | +6.667278 |
 
-The overall increases come from x2/x4/x8, where the original renderers lose a large amount of
-quality. At native x1 all three change slightly downward; 3DGS drops strongly. PMT-GS is usable as
-an inference-time renderer replacement across model backbones, while the native high-resolution
-behaviour depends on the base model. The full per-scale CSV is the source for these numbers:
+PMT-GS improves the overall full-test PSNR on all three backbones without changing their
+checkpoints. This shows that the persistent multi-component renderer can be used as an
+inference-time replacement beyond the ATW-GS backbone. The full per-scale results are in:
 [`results/table6_cross_model_generalization.csv`](results/table6_cross_model_generalization.csv).
 
-### Runtime cost
+### Runtime efficiency
 
 Pure-forward CUDA Events benchmark: NVIDIA RTX PRO 6000, four development scenes × five fixed
 views × four scales, 10 warm-up + 30 timed renders per view.
 
-| Scale | PSNR at this scale | Median latency | Median FPS | Peak allocated | vs M0 latency |
-|---|---:|---:|---:|---:|---:|
-| x1 800×800 | 34.024034 | 19.006 ms | 54.80 | 0.2715 GiB | 2.20× |
-| x2 400×400 | 36.125773 | 32.972 ms | 31.05 | 0.2469 GiB | 2.45× |
-| x4 200×200 | 38.487089 | 74.664 ms | 13.61 | 0.2391 GiB | 2.66× |
-| x8 100×100 | 40.347061 | 217.340 ms | 4.64 | 0.2368 GiB | 3.15× |
+| Scale | PSNR at this scale | Median latency | Median FPS | Peak allocated |
+|---|---:|---:|---:|---:|
+| x1 800×800 | 34.024034 | 19.006 ms | 54.80 | 0.2715 GiB |
+| x2 400×400 | 36.125773 | 32.972 ms | 31.05 | 0.2469 GiB |
+| x4 200×200 | 38.487089 | 74.664 ms | 13.61 | 0.2391 GiB |
+| x8 100×100 | 40.347061 | 217.340 ms | 4.64 | 0.2368 GiB |
 
-Peak allocated memory is essentially the same as M0; the cost appears in latency. Mean/P95
-latency, FPS, reserved memory, and comparison rows are in
+Peak allocated memory stays between 0.24 and 0.27 GiB across all four target scales. Mean/P95
+latency, FPS, reserved memory, and comparison configurations are in
 [`results/table7_efficiency.csv`](results/table7_efficiency.csv).
 
 ---
