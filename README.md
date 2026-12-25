@@ -231,8 +231,34 @@ outputs and ground truth, with nearest-neighbor crop displays and no enhancement
 ```
 
 The tables in [`results/`](results/) are the final six-decimal data; [`docs/RESULTS.md`](docs/RESULTS.md)
-gives their protocols and additional per-scale details. Checkpoints are 30k PLY files and are not
-in Git; supply them with `--model-dir` or `--checkpoint`.
+gives their protocols and additional per-scale details.
+
+### Pretrained checkpoints
+
+The main 30k PLY checkpoints are attached to the
+[GitHub checkpoints release](https://github.com/Wy11111111111/PMT-GS/releases/tag/checkpoints-v1.0.0).
+Each file is the `point_cloud.ply` at iteration 30000 of the corresponding scene.
+
+**Blender — T1_x1 (8 scenes)**  
+[chair](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T1_x1_chair_30000.ply) ·
+[drums](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T1_x1_drums_30000.ply) ·
+[ficus](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T1_x1_ficus_30000.ply) ·
+[hotdog](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T1_x1_hotdog_30000.ply) ·
+[lego](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T1_x1_lego_30000.ply) ·
+[materials](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T1_x1_materials_30000.ply) ·
+[mic](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T1_x1_mic_30000.ply) ·
+[ship](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T1_x1_ship_30000.ply)
+
+**Mip-NeRF 360 — T3a_x1 (9 scenes)**  
+[bicycle](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T3a_x1_bicycle_30000.ply) ·
+[bonsai](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T3a_x1_bonsai_30000.ply) ·
+[counter](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T3a_x1_counter_30000.ply) ·
+[flowers](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T3a_x1_flowers_30000.ply) ·
+[garden](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T3a_x1_garden_30000.ply) ·
+[kitchen](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T3a_x1_kitchen_30000.ply) ·
+[room](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T3a_x1_room_30000.ply) ·
+[stump](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T3a_x1_stump_30000.ply) ·
+[treehill](https://github.com/Wy11111111111/PMT-GS/releases/download/checkpoints-v1.0.0/T3a_x1_treehill_30000.ply)
 
 ```bash
 pip install torch torchvision torchaudio
@@ -241,35 +267,6 @@ export TORCH_CUDA_ARCH_LIST="12.0"   # change for your GPU
 pip install --no-build-isolation ./submodules/simple-knn
 pip install --no-build-isolation ./submodules/gaussian-blending
 ```
-
-Train the ATW-GS base model (PMT-GS itself is training-free):
-
-```bash
-# Blender
-python train.py -m output/T1_x1/lego -s data/nerf_synthetic/lego \
-    --eval --white_background --hybrid_window \
-    --train_res 1.0 --test_iterations 30000 --save_iterations 30000
-
-# Mip-NeRF 360
-python train.py -m output/T3a_x1/kitchen -s data/mipnerf360/kitchen \
-    --eval --filter3d --hybrid_window -r 4 \
-    --train_res 1.0 --test_iterations 30000 --save_iterations 30000
-```
-
-Evaluate the same checkpoint with ATW-GS and PMT-GS:
-
-```bash
-python tools/eval_blender.py --scene lego --model-dir output/T1_x1/lego \
-    --method pmt --lpips --output results/eval/lego_pmt.json
-
-python tools/eval_mip360.py --scene kitchen --data-root data/mipnerf360 \
-    --model-dir output/T3a_x1/kitchen --method pmt --lpips \
-    --output results/eval/kitchen_pmt.json
-```
-
-Use `--method atw` for M0. All-scene wrappers: `bash scripts/train_blender.sh`,
-`bash scripts/train_mip360.sh`, `bash scripts/eval_all_blender.sh`,
-`bash scripts/eval_all_mip360.sh`. Efficiency: `bash scripts/run_benchmark.sh`.
 
 The exact tested environment, data layout, smoke checks and commands are in
 [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md); the implementation map is in
