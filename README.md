@@ -53,32 +53,71 @@ The same checkpoint is used for both rows in a dataset.
 Final configuration: `dmm_mode=8`, `K=4`, `β=0.85`, internal-γ `[1,1,1,1.04]`, hybrid window on.
 Data: [`results/main_results.csv`](results/main_results.csv).
 
-### Qualitative results
+### Paper figures
+
+#### Figure 1 — Motivation: failure at unseen sampling rates
+
+![](assets/fig1_motivation.jpg)
+
+*Recommended Figure-1 candidates on Mip-NeRF 360 (`bicycle/view_012`, `ficus/view_168`,
+`garden/view_016`) at x1/8. Each row is ATW-GS (M0), PMT-GS and Ground Truth. At the native x1
+the two methods are nearly tied; the gap appears at unseen low resolutions. The Δ values are
+per-view PSNR gains of PMT-GS over ATW-GS.*
+
+#### Figure 2 — Qualitative comparison with anti-aliasing baselines
 
 ![](assets/fig2_ficus_qualitative.jpg)
 
-*Ficus, 3DGS / Mip-Splatting / ATW-GS / PMT-GS / Ground Truth at full, 1/4 and 1/8 resolution.
-PMT-GS uses the same checkpoint as ATW-GS and only replaces the renderer.*
+*Ficus, 3DGS / Mip-Splatting / ATW-GS / PMT-GS / Ground Truth at full, 1/4 and 1/8 resolution
+(red boxes mark the ROI). PMT-GS uses the same checkpoint as ATW-GS and only replaces the renderer.*
+
+#### Figure 4 — One pixel, multiple persistent windows (real CUDA trace)
+
+![](assets/fig4_trace_stages.jpg)
+
+*Real trace of the final K=4 kernel on the bicycle x1/8 view. Near / intermediate / far /
+complete shared-depth stages for target pixel (62, 30). The rightmost panel is the complete final
+image; earlier panels are the trace stages, not separate methods.*
+
+![](assets/fig4_trace_windows.jpg)
+
+*Per-window accumulated foreground colour contributions for the same trace. The fixed ×4 gain is
+display-only; the values themselves come from the real CUDA state. All four persistent windows
+remain active (the final masses sum to 0.450494 for this target).*
+
+#### Figure 5 — Blender multi-scale qualitative comparison
 
 ![](assets/fig5_blender_x8.jpg)
 
-*Blender x1/8 comparison on a content-selected test view (selection used only GT image content,
-not model metrics).*
+*Blender `lego`, `ship`, `mic` at x1/8: 3DGS / Mip-Splatting / ATW-GS / PMT-GS (ours) / Ground Truth.
+The displayed views were selected using only GT content statistics (edges/gradients and camera
+azimuth), not model metrics. See the five selected views per scene and all four scales in the
+figure protocol data.*
+
+#### Figure 6 — Real-world candidate qualitative examples
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="assets/fig6_kitchen_x8.png" alt="Kitchen x8 preview"></td>
-<td width="50%" align="center"><img src="assets/fig6_bonsai_x8.png" alt="Bonsai x8 preview"></td>
+<td width="33%" align="center"><img src="assets/fig6_kitchen_x8.png" alt="Kitchen x8 preview (DSCF0744)"></td>
+<td width="33%" align="center"><img src="assets/fig6_bonsai_x8.png" alt="Bonsai x8 preview (DSCF5597)"></td>
+<td width="33%" align="center"><img src="assets/fig6_bonsai_DSCF5605_x8.png" alt="Bonsai x8 preview (DSCF5605)"></td>
 </tr>
 <tr>
-<td align="center"><em>Kitchen (Mip-NeRF 360), x1/8: ATW-GS / PMT-GS / GT</em></td>
-<td align="center"><em>Bonsai (Mip-NeRF 360), x1/8: ATW-GS / PMT-GS / GT</em></td>
+<td align="center"><em>Kitchen · DSCF0744 · top gain candidate</em></td>
+<td align="center"><em>Bonsai · DSCF5597 · top gain candidate</em></td>
+<td align="center"><em>Bonsai · DSCF5605 · second-ranked candidate</em></td>
 </tr>
 </table>
 
-These are **qualitative case-study candidates**, not a random sample and not a replacement for the
-full-test averages. No sharpening, denoising or contrast enhancement is applied; the previews are
-nearest-neighbor crops. More figures and protocols are documented in [`docs/RESULTS.md`](docs/RESULTS.md).
+*Figure 6 candidate previews at x1/8: ATW-GS / PMT-GS / Ground Truth in each panel. Views were
+ranked by the sum of their x4 and x8 PSNR gains over the existing official full-test evaluations.
+The complete candidate set contains five per scene; three representative previews are shown here.
+They are qualitative case studies selected for explanatory value, not a random sample.*
+
+These figures are reproduced from our actual completed figure assets. No sharpening, denoising or
+contrast enhancement is applied to any rendered result; the previews are nearest-neighbor displays
+and the figure annotations are the only added decoration. Additional tables, exact protocols,
+and boundary-condition/negative results are in [`docs/RESULTS.md`](docs/RESULTS.md).
 
 ### Ablation snapshot (Blender, full test, internal-γ)
 
