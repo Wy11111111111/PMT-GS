@@ -1,0 +1,7 @@
+seed,method,method_key,PSNR,SSIM,LPIPS,n_scenes,dataset,test_scales,views_per_scene_per_scale
+0,ATW-GS M0,m0,35.786681,0.981235,0.019571,8,Blender,"Full,1/2,1/4,1/8",200
+0,PMT-GS final,pmt,37.245989,0.982285,0.018460,8,Blender,"Full,1/2,1/4,1/8",200
+1,ATW-GS M0,m0,35.780959,0.981209,0.019603,8,Blender,"Full,1/2,1/4,1/8",200
+1,PMT-GS final,pmt,37.229452,0.982253,0.018511,8,Blender,"Full,1/2,1/4,1/8",200
+2,ATW-GS M0,m0,35.780490,0.981164,0.019597,8,Blender,"Full,1/2,1/4,1/8",200
+2,PMT-GS final,pmt,37.221686,0.982209,0.018489,8,Blender,"Full,1/2,1/4,1/8",200

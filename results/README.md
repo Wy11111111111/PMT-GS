@@ -10,6 +10,7 @@ Definitions and the complete narrative are in [`../docs/RESULTS.md`](../docs/RES
 - `table5_cross_training_scale.csv` — T2_x8, T3b_x8, T3c_MS, per-scale and four-scale mean.
 - `table6_cross_model_generalization.csv` — 3DGS / Mip-Splatting / Analytic-Splatting paired original vs +PMT-GS.
 - `table7_efficiency.csv` — latency / FPS / GPU memory and matched-scale PSNR.
+- `multiseed_full8_summary.csv`, `multiseed_full8_per_seed.csv`, `multiseed_full8_delta_per_seed.csv` — full 8-scene × 3-seed Blender stability results.
 
 PSNR and SSIM are higher-is-better; LPIPS is lower-is-better. Table rows involving qualitative
 examples or subsets are labelled as such in the text/CSV. In particular, the cross-training and
